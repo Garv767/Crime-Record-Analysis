@@ -44,10 +44,11 @@ export default function MapView({ hotspots }: MapViewProps) {
       style={{ height: "100%", width: "100%", background: "#0d0d0d" }}
       minZoom={10} // Limit zooming out too far to keep context
     >
-      {/* Dark tile layer from CartoDB — complements the dark UI */}
+      {/* Keyless dark basemap — Esri World Dark Gray Canvas */}
       <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-        attribution='&copy; <a href="https://carto.com/">CARTO</a>'
+        url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+        attribution='Tiles &copy; Esri &mdash; Esri, DeLorme, HERE'
+        maxZoom={16}
       />
 
       <MarkerClusterGroup

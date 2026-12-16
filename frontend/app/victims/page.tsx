@@ -76,7 +76,7 @@ export default function VictimRegistry() {
         <div className="w-full">
           <div className="section-header">
             <span className="section-title">Protected Records</span>
-            <div className="flex items-center gap-2 bg-surface border border-border px-2.5 py-1.5 w-full sm:w-auto">
+            <div className="flex items-center gap-2 bg-surface border border-border rounded-md px-2.5 py-1.5 w-full sm:w-auto">
               <Search size={14} className="text-secondary shrink-0" />
               <input 
                 type="text" 
@@ -116,7 +116,7 @@ export default function VictimRegistry() {
 
         {/* Side Panel: Information Summary */}
         <div className="flex flex-col gap-6">
-          <div className="border border-border p-5 bg-surface">
+          <div className="card">
             <div className="flex items-center gap-2 mb-4">
               <Shield size={16} className="text-secondary" />
               <div className="label text-secondary">Summary View</div>
@@ -133,7 +133,7 @@ export default function VictimRegistry() {
             </div>
           </div>
 
-          <div className="border border-border p-5 bg-surface/30">
+          <div className="card">
             <div className="label mb-4 text-secondary">Registry Context</div>
             <div className="text-[11px] text-dim leading-relaxed">
               This registry maintains the master list of victims associated with all filed FIRs. 
@@ -149,7 +149,7 @@ export default function VictimRegistry() {
         <div className="fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-4">
           <form className="modal-dialog p-4 sm:p-6" onSubmit={handleCreate}>
             <div className="flex justify-between items-center mb-6 pb-4 border-b border-border">
-              <h2 className="text-lg font-bold uppercase tracking-tight">Register Victim</h2>
+              <h2 className="text-lg font-bold">Register Victim</h2>
               <button type="button" onClick={() => setShowAdd(false)} className="text-secondary hover:text-primary"><X size={18}/></button>
             </div>
             

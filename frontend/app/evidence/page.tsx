@@ -88,9 +88,9 @@ export default function EvidenceManagement() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {filteredItems.length === 0 && <div className="col-span-2 state-empty border-0">No items match search.</div>}
             {filteredItems.map((item) => (
-              <div key={item.evidence_id} className="border border-border p-4 bg-surface hover:border-accent transition-colors cursor-pointer group">
+              <div key={item.evidence_id} className="card hover:border-accent transition-colors cursor-pointer group">
                 <div className="flex justify-between items-start mb-3">
-                  <div className="bg-bg-base p-2 border border-border group-hover:border-accent/50">
+                  <div className="bg-bg-base p-2 border border-border rounded-md group-hover:border-accent/50">
                     <Box size={20} className="text-accent" />
                   </div>
                   <span className={`badge ${item.status === 'Logged' ? 'badge-low' : item.status === 'In Lab' ? 'badge-medium' : 'badge-closed'}`}>
@@ -111,7 +111,7 @@ export default function EvidenceManagement() {
 
         {/* Side Panel: Storage Summary */}
         <div className="flex flex-col gap-6">
-          <div className="border border-border p-5 bg-surface">
+          <div className="card">
             <div className="label mb-6 text-accent">Inventory Summary</div>
             
             <div className="space-y-6">
@@ -140,7 +140,7 @@ export default function EvidenceManagement() {
         <div className="fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-4">
           <form className="modal-dialog p-4 sm:p-6" onSubmit={handleCreate}>
             <div className="flex justify-between items-center mb-6 pb-4 border-b border-border">
-              <h2 className="text-lg font-bold uppercase tracking-tight">Catalog Evidence</h2>
+              <h2 className="text-lg font-bold">Catalog Evidence</h2>
               <button type="button" onClick={() => setShowAdd(false)} className="text-secondary hover:text-primary"><X size={18}/></button>
             </div>
             

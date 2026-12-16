@@ -56,7 +56,7 @@ export default function ReportingEngine() {
               <button 
                 key={t.id} 
                 onClick={() => setSelectedTemplate(t)}
-                className={`text-left p-3 border transition-colors flex flex-col ${selectedTemplate.id === t.id ? 'bg-accent border-accent text-white' : 'bg-surface border-border text-primary hover:border-accent'}`}
+                className={`text-left p-3 border rounded-lg transition-colors flex flex-col ${selectedTemplate.id === t.id ? 'bg-accent border-accent text-white' : 'bg-surface border-border text-primary hover:border-accent'}`}
               >
                 <span className="text-[12px] font-bold">{t.name}</span>
                 <span className={`text-[10px] uppercase font-mono mt-1 ${selectedTemplate.id === t.id ? 'text-white/70' : 'text-secondary'}`}>{t.type}</span>
@@ -64,7 +64,7 @@ export default function ReportingEngine() {
             ))}
           </div>
 
-          <div className="mt-6 border border-border p-4 bg-surface/30">
+          <div className="mt-6 card">
             <div className="label mb-3 text-secondary text-[10px]">Technical Note // Formatting</div>
             <div className="text-[11px] text-dim font-mono leading-relaxed">
               Reports are generated via a specialized LaTeX / Headless-Chrome pipeline on the Go backend for precise alignment.
@@ -74,7 +74,7 @@ export default function ReportingEngine() {
 
         {/* Report Preview */}
         <div className="flex flex-col gap-6 w-full">
-          <div className="border border-border bg-white text-black min-h-[600px] flex flex-col">
+          <div className="border border-border bg-white text-black min-h-[600px] flex flex-col rounded-lg overflow-hidden">
             {/* Document Header */}
             <div className="p-4 sm:p-8 border-b border-gray-200">
               <div className="flex justify-between items-start gap-4">
@@ -132,9 +132,9 @@ export default function ReportingEngine() {
 
             <div className="bg-bg-base border-t border-border p-3 flex justify-between items-center text-primary">
               <div className="flex gap-2">
-                <button onClick={() => window.print()} className="p-2 border border-border hover:bg-surface" aria-label="Download report"><Download size={14} /></button>
-                <button onClick={() => window.print()} className="p-2 border border-border hover:bg-surface" aria-label="Print report"><Printer size={14} /></button>
-                <button className="p-2 border border-border hover:bg-surface" aria-label="Share report"><Share2 size={14} /></button>
+                <button onClick={() => window.print()} className="p-2 border border-border rounded-md hover:bg-surface" aria-label="Download report"><Download size={14} /></button>
+                <button onClick={() => window.print()} className="p-2 border border-border rounded-md hover:bg-surface" aria-label="Print report"><Printer size={14} /></button>
+                <button className="p-2 border border-border rounded-md hover:bg-surface" aria-label="Share report"><Share2 size={14} /></button>
               </div>
               <div className="text-[10px] font-mono text-dim">GENERATING DOCUMENT... [OK]</div>
             </div>

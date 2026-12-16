@@ -17,8 +17,8 @@ import {
   LineChart,
   FileBarChart,
   Map as MapIcon,
-  ShieldCheck,
 } from "lucide-react";
+import Logo from "./Logo";
 
 // Navigation entries grouped into sections.
 const NAV_GROUPS = [
@@ -71,9 +71,7 @@ export default function Sidebar({
       <aside className={`sidebar ${isOpen ? "open" : ""}`}>
         {/* Brand */}
         <div className="sidebar-logo">
-          <span className="sidebar-logo-mark">
-            <ShieldCheck size={19} strokeWidth={2.2} />
-          </span>
+          <Logo size={32} className="sidebar-logo-mark" />
           <div>
             <div className="sidebar-logo-title">CRPA</div>
             <div className="sidebar-logo-sub">Crime Intelligence</div>

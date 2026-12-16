@@ -13,21 +13,22 @@
    ============================================================================= */
 
 /* --- Tailwind v4 theme tokens ----------------------------------------------
-   These expose the design palette to Tailwind utilities (bg-surface,
-   text-secondary, border-border, etc.) used throughout the pages. */
-@theme {
-  --color-bg-base:     #0b0d12;
-  --color-surface:     #14161d;
-  --color-surface-2:   #191c24;
-  --color-row:         #1a1d26;
-  --color-hover:       #20242f;
-  --color-border:      #272b36;
-  --color-border-dim:  #1c1f29;
-  --color-primary:     #e8eaf0;
-  --color-secondary:   #969db0;
-  --color-dim:         #616879;
-  --color-accent:      #e63946;
-  --color-crimson:     #e63946;
+   `inline` makes the generated utilities (bg-surface, text-secondary,
+   border-border, …) reference the runtime CSS variables below instead of
+   baking in fixed values — so they follow the active light/dark theme. */
+@theme inline {
+  --color-bg-base:     var(--bg-base);
+  --color-surface:     var(--bg-surface);
+  --color-surface-2:   var(--bg-surface-2);
+  --color-row:         var(--bg-row);
+  --color-hover:       var(--bg-hover);
+  --color-border:      var(--border);
+  --color-border-dim:  var(--border-dim);
+  --color-primary:     var(--text-primary);
+  --color-secondary:   var(--text-secondary);
+  --color-dim:         var(--text-dim);
+  --color-accent:      var(--accent);
+  --color-crimson:     var(--accent);
 
   --radius-xs: 4px;
   --radius-sm: 6px;
@@ -93,6 +94,44 @@
   /* Layout */
   --sidebar-width: 248px;
   --header-height: 60px;
+}
+
+/* --- Light theme ------------------------------------------------------------
+   Applied via <html data-theme="light">. Overrides only the palette; every
+   component reads these variables, so the whole app (and all charts) adapt. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-base:      #f3f4f7;
+  --bg-surface:   #ffffff;
+  --bg-surface-2: #f6f7f9;
+  --bg-row:       #f9fafb;
+  --bg-hover:     #eef0f4;
+  --bg-elevated:  #ffffff;
+
+  --border:     #e4e7ed;
+  --border-dim: #edeff3;
+
+  --text-primary:   #1a1d26;
+  --text-secondary: #596075;
+  --text-dim:       #8a92a3;
+
+  --accent-dim:  rgba(230, 57, 70, 0.10);
+  --accent-soft: rgba(230, 57, 70, 0.06);
+  --accent-ring: rgba(230, 57, 70, 0.28);
+  --accent-hover: #d12f3b;
+
+  --status-open:          #d97706;
+  --status-investigating: #2563eb;
+  --status-closed:        #16a34a;
+
+  --risk-high:   #dc2626;
+  --risk-medium: #d97706;
+  --risk-low:    #16a34a;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 4px 16px rgba(16, 24, 40, 0.10);
+  --shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.16);
 }
 
 /* --- Reset & Base ----------------------------------------------------------- */
@@ -187,6 +226,12 @@ a { color: inherit; text-decoration: none; }
   z-index: 90;
 }
 
+.header-search-wrap {
+  position: relative;
+  width: 420px;
+  max-width: 100%;
+}
+
 .header-search {
   display: flex;
   align-items: center;
@@ -195,9 +240,52 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 0.5rem 0.85rem;
-  width: 420px;
-  max-width: 100%;
+  width: 100%;
   transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+/* Quick-nav results dropdown */
+.search-results {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 0.3rem;
+  z-index: 120;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.search-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s;
+}
+.search-result:hover,
+.search-result:focus-visible { background: var(--bg-hover); outline: none; }
+
+.search-result-main { display: flex; flex-direction: column; min-width: 0; }
+.search-result-label { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+.search-result-hint { font-size: 0.72rem; color: var(--text-dim); }
+
+.search-empty {
+  padding: 0.8rem 0.65rem;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
 }
 
 .header-search:focus-within {
@@ -291,13 +379,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .sidebar-logo-mark {
-  width: 34px; height: 34px;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--accent), #a52230);
-  color: #fff;
-  box-shadow: var(--shadow-sm);
   flex-shrink: 0;
+  filter: drop-shadow(0 2px 5px rgba(230, 57, 70, 0.28));
 }
 
 .sidebar-logo-title {
@@ -788,7 +871,7 @@ a { color: inherit; text-decoration: none; }
     max-width: 100vw;
   }
 
-  .header-search { width: auto; flex: 1; min-width: 0; }
+  .header-search-wrap { width: auto; flex: 1; min-width: 0; }
 
   .h-hidden { display: none !important; }
 }
