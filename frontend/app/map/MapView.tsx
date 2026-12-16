@@ -74,7 +74,7 @@ export default function MapView({ hotspots }: MapViewProps) {
             >
               {/* custom-popup applied globally in globals.css */}
               <Popup className="custom-popup">
-                <div style={{ fontFamily: "Space Grotesk, sans-serif", minWidth: 160 }}>
+                <div style={{ fontFamily: "var(--font-inter), sans-serif", minWidth: 160 }}>
                   <div style={{ fontWeight: 700, fontSize: 13, marginBottom: 4 }}>
                     {h.area_name}
                   </div>
