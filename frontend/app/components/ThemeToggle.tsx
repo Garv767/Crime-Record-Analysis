@@ -2,18 +2,27 @@
 // Toggles light/dark by setting <html data-theme> and persisting the choice.
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Sun, Moon } from "lucide-react";
 
 type Theme = "dark" | "light";
 
-export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
+function subscribe(callback: () => void) {
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+}
 
-  useEffect(() => {
-    const current = (document.documentElement.getAttribute("data-theme") as Theme) || "dark";
-    setTheme(current);
-  }, []);
+function getSnapshot(): Theme {
+  return (document.documentElement.getAttribute("data-theme") as Theme) || "dark";
+}
+
+function getServerSnapshot(): Theme {
+  return "dark";
+}
+
+export default function ThemeToggle() {
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const toggle = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
@@ -23,7 +32,6 @@ export default function ThemeToggle() {
     } catch {
       /* storage may be unavailable; theme still applies for this session */
     }
-    setTheme(next);
   };
 
   return (
