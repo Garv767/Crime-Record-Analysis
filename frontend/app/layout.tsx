@@ -1,8 +1,8 @@
 // frontend/app/layout.tsx
 // Root layout — wraps every page with the responsive shell and metadata.
-// Fonts: Space Grotesk (headings/body) + JetBrains Mono (data/IDs).
+// Fonts: Inter (UI) + JetBrains Mono (data/IDs).
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import ClientShell from "./components/ClientShell";
 
@@ -10,12 +10,12 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#1a1a1e",
+  themeColor: "#0b0d12",
 };
 
-const spaceGrotesk = Space_Grotesk({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-inter",
   weight: ["400", "500", "600", "700"],
 });
 
@@ -29,18 +29,24 @@ export const metadata: Metadata = {
   title: "Crime Record & Pattern Analysis (CRPA) — Central Intelligence",
   description:
     "Advanced incident management and pattern analysis suite for law enforcement. Managed via atomic database transitions and real-time geospatial intelligence.",
-  icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/icon.png",
-  },
 };
+
+// Set the saved theme before first paint to avoid a light/dark flash.
+const THEME_INIT = `(function(){try{var t=localStorage.getItem('crpa-theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+      </head>
       <body>
         <ClientShell>{children}</ClientShell>
       </body>

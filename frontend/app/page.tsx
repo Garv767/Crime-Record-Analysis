@@ -2,9 +2,15 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
+import {
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, CartesianGrid,
+} from "recharts";
+import {
+  AlertTriangle, Users, Repeat, Flame, ArrowUpRight, MapPin, Plus,
+} from "lucide-react";
 import { getCrimes, getOffenders, getHotspots, Crime, Offender, Hotspot } from "../lib/api";
 import SQLFooter from "./components/SQLFooter";
+import { CHART_PALETTE, chartTooltip, chartAxisTick } from "./components/chartTheme";
 
 function fmtDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-IN", {
@@ -12,14 +18,6 @@ function fmtDate(iso: string): string {
     month: "short",
     year: "numeric",
   });
-}
-
-function statusBadge(status: string) {
-  switch (status?.toLowerCase()) {
-    case "open": return "badge badge-open";
-    case "closed": return "badge badge-closed";
-    default: return "badge badge-investigating";
-  }
 }
 
 function crimesByType(crimes: Crime[]) {
@@ -32,12 +30,11 @@ function crimesByType(crimes: Crime[]) {
     .sort((a, b) => b.count - a.count);
 }
 
-const CHART_COLORS = ["#e63946", "#e68e1b", "#4ea8de", "#43a047", "#9c27b0", "#ff7043"];
-
-const SQL_QUERY = `SELECT 
-  count(crime_id) as total_incidents,
-  (SELECT count(*) FROM CRPA_offenders) as known_offenders,
-  (SELECT count(*) FROM hotspots WHERE risk_level >= 7) as high_risk_zones
+const SQL_QUERY = `SELECT
+  count(crime_id) AS total_incidents,
+  (SELECT count(*) FROM CRPA_offenders) AS known_offenders,
+  (SELECT count(*) FROM CRPA_offenders WHERE previous_crimes_count > 0) AS repeat_offenders,
+  (SELECT count(*) FROM CRPA_locations WHERE risk_level >= 7) AS high_risk_zones
 FROM CRPA_crimes;`;
 
 export default function Dashboard() {
@@ -58,12 +55,25 @@ export default function Dashboard() {
       .finally(() => setLoading(false));
   }, []);
 
-  // Derived stats for the stat bar
   const highRiskZones = hotspots.filter((h) => h.risk_level >= 7).length;
   const repeatOffenders = offenders.filter((o) => o.previous_crimes_count > 0).length;
+  const byType = crimesByType(crimes);
 
-  if (loading) return <div className="state-loading">Connecting to CRPA API...</div>;
+  if (loading) return <div className="state-loading">Connecting to CRPA API…</div>;
   if (error)   return <div className="state-empty" style={{ color: "var(--accent)" }}>Error: {error}</div>;
+
+  const stats: {
+    label: string;
+    value: number;
+    cls: string;
+    icon: typeof AlertTriangle;
+    color?: string;
+  }[] = [
+    { label: "Total Incidents",  value: crimes.length,    cls: "accent", icon: AlertTriangle },
+    { label: "Known Offenders",  value: offenders.length, cls: "",       icon: Users },
+    { label: "Repeat Offenders", value: repeatOffenders,  cls: "amber",  icon: Repeat },
+    { label: "High-Risk Zones",  value: highRiskZones,    cls: "",       icon: Flame, color: "var(--risk-high)" },
+  ];
 
   return (
     <>
@@ -71,115 +81,90 @@ export default function Dashboard() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Command Dashboard</h1>
-          <p className="page-subtitle">Chennai Metropolitan Area — Live Intelligence Feed</p>
+          <p className="page-subtitle">Chennai Metropolitan Area — live intelligence feed</p>
         </div>
         <Link href="/fir" className="btn btn-primary">
-          + File New FIR
+          <Plus size={15} /> File New FIR
         </Link>
       </div>
 
-      {/* Stat Bar — four key numbers at a glance */}
+      {/* Stat Bar */}
       <div className="stat-grid">
-        <div className="stat-card">
-          <div className="label">Total Incidents</div>
-          <div className="stat-value accent">{crimes.length}</div>
-        </div>
-        <div className="stat-card">
-          <div className="label">Known Offenders</div>
-          <div className="stat-value">{offenders.length}</div>
-        </div>
-        <div className="stat-card">
-          <div className="label">Repeat Offenders</div>
-          <div className="stat-value amber">{repeatOffenders}</div>
-        </div>
-        <div className="stat-card">
-          <div className="label">High-Risk Zones</div>
-          <div className="stat-value" style={{ color: "var(--risk-high)" }}>{highRiskZones}</div>
-        </div>
+        {stats.map((s) => {
+          const Icon = s.icon;
+          return (
+            <div className="stat-card" key={s.label}>
+              <div className="stat-card-head">
+                <div className="label">{s.label}</div>
+                <span className="stat-icon"><Icon size={16} /></span>
+              </div>
+              <div className={`stat-value ${s.cls}`} style={s.color ? { color: s.color } : undefined}>
+                {s.value}
+              </div>
+            </div>
+          );
+        })}
       </div>
 
-      {/* Two-column layout: recent crimes + chart */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr,320px] gap-6 items-start">
-
-        {/* Recent Crimes Table */}
-        <div className="w-full overflow-hidden">
+      {/* Two-column layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr,340px] gap-5 items-start">
+        {/* Recent Incidents */}
+        <div className="w-full min-w-0">
           <div className="section-header">
             <span className="section-title">Recent Incidents</span>
-            <Link href="/crimes" className="btn btn-ghost" style={{ fontSize: "0.7rem" }}>
-              View All →
+            <Link href="/crimes" className="btn btn-ghost" style={{ padding: "0.35rem 0.7rem", fontSize: "0.72rem" }}>
+              View All <ArrowUpRight size={13} />
             </Link>
           </div>
           <div className="data-table-wrap">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Type</th>
-                  <th className="h-hidden sm:table-cell">Location</th>
-                  <th className="h-hidden md:table-cell">Date</th>
-                  <th>Risk</th>
-                </tr>
-              </thead>
-              <tbody>
-                {crimes.slice(0, 8).map((c) => (
-                  <tr key={c.crime_id}>
-                    <td className="mono">#{c.crime_id}</td>
-                    <td>{c.crime_type}</td>
-                    <td className="secondary-text h-hidden sm:table-cell">{c.area_name}</td>
-                    <td className="mono h-hidden md:table-cell">{fmtDate(c.occurrence_timestamp)}</td>
-                    <td>
-                      <span className={`badge ${c.risk_level >= 7 ? "badge-high" : c.risk_level >= 4 ? "badge-medium" : "badge-low"}`}>
-                        {c.risk_level}
-                      </span>
-                    </td>
+            <div className="data-table-scroll">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Type</th>
+                    <th className="h-hidden sm:table-cell">Location</th>
+                    <th className="h-hidden md:table-cell">Date</th>
+                    <th>Risk</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {crimes.slice(0, 8).map((c) => (
+                    <tr key={c.crime_id}>
+                      <td className="mono">#{c.crime_id}</td>
+                      <td style={{ fontWeight: 500 }}>{c.crime_type}</td>
+                      <td className="secondary-text h-hidden sm:table-cell">{c.area_name}</td>
+                      <td className="mono h-hidden md:table-cell">{fmtDate(c.occurrence_timestamp)}</td>
+                      <td>
+                        <span className={`badge ${c.risk_level >= 7 ? "badge-high" : c.risk_level >= 4 ? "badge-medium" : "badge-low"}`}>
+                          {c.risk_level}/10
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 
-        {/* Sidebar content: Chart + SQL Log */}
-        <div className="flex flex-col gap-6 min-w-0 w-full">
-          {/* Crimes by Type Bar Chart */}
+        {/* Right column */}
+        <div className="flex flex-col gap-5 min-w-0 w-full">
+          {/* Crimes by Type */}
           <div className="w-full min-w-0">
             <div className="section-header">
               <span className="section-title">Crimes by Type</span>
             </div>
-            <div className="border border-border p-4 bg-surface min-w-0">
-              <ResponsiveContainer width="100%" height={260}>
-                <BarChart
-                  data={crimesByType(crimes)}
-                  layout="vertical"
-                  margin={{ top: 0, right: 8, bottom: 0, left: 0 }}
-                >
-                  <XAxis
-                    type="number"
-                    tick={{ fill: "var(--text-secondary)", fontSize: 11, fontFamily: "JetBrains Mono" }}
-                    allowDecimals={false}
-                  />
-                  <YAxis
-                    dataKey="type"
-                    type="category"
-                    width={80}
-                    tick={{ fill: "var(--text-secondary)", fontSize: 11, fontFamily: "JetBrains Mono" }}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      background: "var(--bg-surface)",
-                      border: "1px solid var(--border)",
-                      color: "var(--text-primary)",
-                      fontSize: 12,
-                      fontFamily: "Space Grotesk",
-                      borderRadius: 0,
-                      boxShadow: "none",
-                    }}
-                    cursor={{ fill: "var(--bg-hover)" }}
-                    itemStyle={{color: 'var(--accent-hover)'}}
-                  />
-                  <Bar dataKey="count" radius={0}>
-                    {crimesByType(crimes).map((_, i) => (
-                      <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
+            <div className="card min-w-0">
+              <ResponsiveContainer width="100%" height={250}>
+                <BarChart data={byType} layout="vertical" margin={{ top: 0, right: 10, bottom: 0, left: 0 }}>
+                  <CartesianGrid horizontal={false} stroke="var(--border-dim)" />
+                  <XAxis type="number" tick={chartAxisTick} allowDecimals={false} axisLine={{ stroke: "var(--border)" }} tickLine={false} />
+                  <YAxis dataKey="type" type="category" width={82} tick={chartAxisTick} axisLine={false} tickLine={false} />
+                  <Tooltip {...chartTooltip} cursor={{ fill: "var(--bg-hover)" }} />
+                  <Bar dataKey="count" radius={[0, 4, 4, 0]} barSize={16}>
+                    {byType.map((_, i) => (
+                      <Cell key={i} fill={CHART_PALETTE[i % CHART_PALETTE.length]} />
                     ))}
                   </Bar>
                 </BarChart>
@@ -187,29 +172,19 @@ export default function Dashboard() {
             </div>
           </div>
 
-          {/* Technical SQL Log Panel */}
-          <div className="border-t border-crimson/30 pt-4">
-            <div className="label mb-2 text-accent">Technical Log // Dashboard Data</div>
-            <div className="bg-surface/50 p-3 border border-border font-mono text-[10px] text-secondary leading-relaxed">
-              <span className="text-dim">// Aggregating live city-wide metrics</span><br/>
-              SELECT <br/>
-              &nbsp;&nbsp;count(crime_id) as total,<br/>
-              &nbsp;&nbsp;(SELECT count(*) FROM CRPA_offenders WHERE previous_crimes &gt; 0) as repeat,<br/>
-              &nbsp;&nbsp;(SELECT count(*) FROM hotspots WHERE risk_level &gt;= 7) as high_risk<br/>
-              FROM CRPA_crimes;
-            </div>
-          </div>
-
-          {/* Top Hotspot teaser */}
+          {/* Highest-risk area */}
           {hotspots.length > 0 && (
-            <div className="border border-border p-4">
-              <div className="label mb-2">Highest Risk Area</div>
-              <div className="text-lg font-bold">{hotspots[0].area_name}</div>
-              <div className="secondary-text text-xs">
+            <div className="card">
+              <div className="label mb-2" style={{ marginBottom: "0.5rem" }}>Highest-Risk Area</div>
+              <div className="flex items-center gap-2" style={{ marginBottom: "0.25rem" }}>
+                <MapPin size={16} style={{ color: "var(--risk-high)" }} />
+                <span style={{ fontSize: "1.1rem", fontWeight: 700 }}>{hotspots[0].area_name}</span>
+              </div>
+              <div className="secondary-text" style={{ fontSize: "0.78rem" }}>
                 {hotspots[0].crime_count} incident{hotspots[0].crime_count !== 1 ? "s" : ""} · Risk {hotspots[0].risk_level}/10
               </div>
-              <Link href="/map" className="btn btn-ghost mt-3 w-full justify-center text-[11px]">
-                View Full Map →
+              <Link href="/map" className="btn btn-ghost w-full" style={{ marginTop: "0.9rem", fontSize: "0.76rem" }}>
+                View Full Map <ArrowUpRight size={13} />
               </Link>
             </div>
           )}

@@ -217,7 +217,7 @@ export default function CrimesPage() {
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[200] flex items-center justify-center p-4">
           <div className="modal-dialog">
             <div className="flex justify-between items-center p-6 border-b border-border">
-              <h2 className="text-xl font-bold uppercase tracking-tighter">Report New Incident</h2>
+              <h2 className="text-xl font-bold">Report New Incident</h2>
               <button onClick={() => setShowAddModal(false)} className="text-dim hover:text-primary">
                 <X size={20} />
               </button>

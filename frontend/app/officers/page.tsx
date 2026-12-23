@@ -98,7 +98,7 @@ export default function PoliceDirectory() {
                   <button 
                     key={f} 
                     onClick={() => setFilter(f)}
-                    className={`px-2.5 py-1 text-[10px] uppercase font-bold border transition-colors ${filter === f ? 'bg-accent text-white border-accent' : 'bg-surface border-border text-secondary'}`}
+                    className={`px-2.5 py-1 text-[10px] uppercase font-bold border rounded-md transition-colors ${filter === f ? 'bg-accent text-white border-accent' : 'bg-surface border-border text-secondary'}`}
                   >
                     {f}
                   </button>
@@ -110,8 +110,8 @@ export default function PoliceDirectory() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {filteredOfficers.length === 0 && <div className="col-span-2 state-empty border-0">No personnel match search.</div>}
             {filteredOfficers.map((officer) => (
-              <div key={officer.officer_id} className="border border-border p-5 bg-surface flex gap-4">
-                <div className="w-16 h-16 bg-bg-base border border-border flex items-center justify-center shrink-0">
+              <div key={officer.officer_id} className="card flex gap-4">
+                <div className="w-16 h-16 bg-bg-base border border-border rounded-md flex items-center justify-center shrink-0">
                   <Users size={32} className="text-dim/50" />
                 </div>
                 <div className="flex-1 overflow-hidden">
@@ -139,7 +139,7 @@ export default function PoliceDirectory() {
 
         {/* Aggregate Stats Sidebar */}
         <div className="flex flex-col gap-6">
-          <div className="border border-border p-5 bg-surface">
+          <div className="card">
             <div className="label mb-4 text-accent">Rank Distribution</div>
             <div className="space-y-4">
               <div>
@@ -147,8 +147,8 @@ export default function PoliceDirectory() {
                   <span>Inspectors // Higher Rank</span>
                   <span className="font-mono">{inspectorsPct}%</span>
                 </div>
-                <div className="h-1.5 w-full bg-border-dim">
-                  <div className="h-full bg-accent" style={{ width: `${inspectorsPct}%` }}></div>
+                <div className="h-1.5 w-full bg-border-dim rounded-full overflow-hidden">
+                  <div className="h-full bg-accent rounded-full" style={{ width: `${inspectorsPct}%` }}></div>
                 </div>
               </div>
               <div>
@@ -156,28 +156,13 @@ export default function PoliceDirectory() {
                   <span>Constables // Field Force</span>
                   <span className="font-mono">{constablesPct}%</span>
                 </div>
-                <div className="h-1.5 w-full bg-border-dim">
-                  <div className="h-full bg-secondary" style={{ width: `${constablesPct}%` }}></div>
+                <div className="h-1.5 w-full bg-border-dim rounded-full overflow-hidden">
+                  <div className="h-full bg-secondary rounded-full" style={{ width: `${constablesPct}%` }}></div>
                 </div>
               </div>
             </div>
             <div className="mt-4 pt-4 border-t border-border-dim text-[10px] text-secondary">
                Total Personnel: <span className="font-bold text-primary">{total}</span>
-            </div>
-          </div>
-
-          <div className="border border-border p-5 bg-surface/30">
-            <div className="label mb-4 text-secondary">SQL Pattern // Relations</div>
-            <div className="font-mono text-[10px] text-dim leading-relaxed">
-              <span className="text-dim">// Joining officers with stations</span><br/>
-              SELECT <br/>
-              &nbsp;&nbsp;o.name, <br/>
-              &nbsp;&nbsp;s.station_name,<br/>
-              &nbsp;&nbsp;count(f.fir_id) as case_load<br/>
-              FROM officers o<br/>
-              JOIN stations s ON o.station_id = s.id<br/>
-              LEFT JOIN CRPA_fir_records f ON o.id = f.officer_id<br/>
-              GROUP BY o.id, s.station_name;
             </div>
           </div>
         </div>
@@ -189,7 +174,7 @@ export default function PoliceDirectory() {
         <div className="fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-4">
           <form className="modal-dialog p-4 sm:p-6" onSubmit={handleCreate}>
             <div className="flex justify-between items-center mb-6 pb-4 border-b border-border">
-              <h2 className="text-lg font-bold uppercase tracking-tight">Register Personnel</h2>
+              <h2 className="text-lg font-bold">Register Personnel</h2>
               <button type="button" onClick={() => setShowAdd(false)} className="text-secondary hover:text-primary"><X size={18}/></button>
             </div>
             

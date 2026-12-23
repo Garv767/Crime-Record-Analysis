@@ -278,7 +278,7 @@ function FIRContent() {
                 firs.map((fir) => {
                   const isExpanded = expandedFirId === fir.fir_id;
                   return (
-                    <div key={fir.fir_id} className="border border-border bg-surface overflow-hidden transition-all">
+                    <div key={fir.fir_id} className="border border-border bg-surface rounded-lg overflow-hidden transition-all">
                       <div 
                         className={`p-3 sm:p-4 flex items-center justify-between cursor-pointer hover:bg-bg-hover ${isExpanded ? 'bg-bg-hover' : ''}`}
                         onClick={() => setExpandedFirId(isExpanded ? null : fir.fir_id)}
@@ -344,16 +344,16 @@ function FIRContent() {
                             </div>
                           </div>
 
-                          <div className="bg-bg-base/50 p-4 border border-border-dim rounded">
+                          <div className="bg-bg-base/50 p-4 border border-border-dim rounded-lg">
                             <div className="label mb-3 text-accent">Update Investigation Status</div>
                             <div className="flex flex-col gap-2">
                               {STATUS_OPTIONS.map((opt) => (
                                 <button
                                   key={opt}
                                   onClick={() => handleStatusUpdate(fir.fir_id, opt)}
-                                  className={`text-left p-2 text-xs font-mono border transition-all ${
-                                    fir.status === opt 
-                                      ? 'bg-accent border-accent text-white' 
+                                  className={`text-left p-2 text-xs font-mono border rounded-md transition-all ${
+                                    fir.status === opt
+                                      ? 'bg-accent border-accent text-white'
                                       : 'bg-surface border-border text-primary hover:border-accent'
                                   }`}
                                 >
@@ -377,7 +377,7 @@ function FIRContent() {
 
         {/* Side Panel */}
         <div className="flex flex-col gap-6">
-          <div className="border border-border p-5 bg-surface">
+          <div className="card">
             <div className="label mb-4 text-accent">System Integrity</div>
             <div className="text-[11px] text-secondary leading-relaxed mb-4">
               FIR filings are strictly transactional. Once submitted, they are linked to incident IDs and assigned officers via foreign key constraints.
