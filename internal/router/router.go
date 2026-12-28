@@ -25,6 +25,7 @@ func SetupRouter() *chi.Mux {
 
 	// API Routes
 	r.Route("/api", func(r chi.Router) {
+		r.Get("/demo", handlers.GetDemo)
 		r.Get("/locations", handlers.GetLocations)
 		r.Get("/crimes", handlers.GetCrimes)
 		r.Post("/crimes", handlers.CreateCrime)
