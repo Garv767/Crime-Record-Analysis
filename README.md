@@ -3,6 +3,12 @@
 > A clean, modern operations console for crime intelligence — grouped navigation,
 > a live command dashboard, geospatial hotspots, and full light/dark theming.
 
+## Demo Video
+
+<video src="brag-output/brag.mp4" poster="brag-output/brag.jpg" controls width="100%"></video>
+
+> If the inline player doesn't render in your viewer, watch or download [brag-output/brag.mp4](brag-output/brag.mp4).
+
 <details open>
   <summary><b>Command Dashboard</b></summary>
   <br>

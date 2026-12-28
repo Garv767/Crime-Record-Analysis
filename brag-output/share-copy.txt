@@ -1,0 +1,1 @@
+Every incident leaves a pattern. Meet CRPA — a full-stack crime intelligence console built with Go 1.25, Next.js 16, PostgreSQL, and React-Leaflet for live hotspot mapping, pattern analytics, and atomic FIR tracking.

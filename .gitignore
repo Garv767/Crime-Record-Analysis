@@ -48,6 +48,9 @@ yarn-error.log*
 .vercel
 .claude/settings.json
 .claude/skills/debug-issue.md
+
+# ---- Demo Video Build Artifacts ----------------------------------------------
+brag-output/work/
 .claude/skills/explore-codebase.md
 .claude/skills/refactor-safely.md
 .claude/skills/review-changes.md
