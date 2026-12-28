@@ -1,0 +1,27 @@
+name: Refresh Demo Database Dates
+
+on:
+  schedule:
+    # Run every Sunday at 03:00 UTC so demo entries stay recent
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+
+jobs:
+  refresh-dates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
+      - name: Shift demo database dates to current date
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "DATABASE_URL secret is not configured." >&2
+            exit 1
+          fi
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/refresh_demo_dates.sql
