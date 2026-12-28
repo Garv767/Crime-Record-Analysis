@@ -5,9 +5,9 @@
 
 ## Demo Video
 
-<video src="brag-output/brag.mp4" poster="brag-output/brag.jpg" controls width="100%"></video>
+[![Watch the demo](brag-output/brag.jpg)](brag-output/brag.mp4)
 
-> If the inline player doesn't render in your viewer, watch or download [brag-output/brag.mp4](brag-output/brag.mp4).
+> Click the image above to watch or download the demo video (`brag-output/brag.mp4`).
 
 <details open>
   <summary><b>Command Dashboard</b></summary>

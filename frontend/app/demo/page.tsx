@@ -49,6 +49,21 @@ export default function DemoPage() {
         </span>
       </div>
 
+      <div className="panel" style={{ marginBottom: "1.25rem", padding: "1rem" }}>
+        <video
+          src="/demo/brag.mp4"
+          poster="/demo/brag.jpg"
+          controls
+          playsInline
+          style={{
+            width: "100%",
+            borderRadius: "var(--radius-md)",
+            display: "block",
+            background: "var(--bg-base)",
+          }}
+        />
+      </div>
+
       {summary && (
         <div className="stat-grid">
           <div className="stat-card">
