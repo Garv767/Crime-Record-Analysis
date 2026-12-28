@@ -37,13 +37,22 @@ export default function Analytics() {
   if (loading) return <div className="state-loading">Processing historical data models…</div>;
   if (error)   return <div className="state-empty" style={{ color: "var(--accent)" }}>Error: {error}</div>;
 
-  // Monthly incident frequency (actuals only — no fabricated forecast).
+  // Trailing 12 months ordered with the current month rightmost; ignore remaining days of the current month.
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const upto = new Date().getMonth() + 1;
-  const trendData = months.slice(0, upto).map((m, i) => ({
-    month: m,
-    incidents: crimes.filter((c) => new Date(c.occurrence_timestamp).getMonth() === i).length,
-  }));
+  const now = new Date();
+  const curMonth = now.getMonth();
+  const curDay = now.getDate();
+  const trendData = Array.from({ length: 12 }, (_, idx) => {
+    const mIdx = (curMonth - 11 + idx + 12) % 12;
+    const isCurrentMonth = idx === 11;
+    const incidents = crimes.filter((c) => {
+      const d = new Date(c.occurrence_timestamp);
+      if (d.getMonth() !== mIdx) return false;
+      if (isCurrentMonth && d.getDate() > curDay) return false;
+      return true;
+    }).length;
+    return { month: months[mIdx], incidents };
+  });
 
   // Risk category distribution by crime type.
   const types = Array.from(new Set(crimes.map((c) => c.crime_type)));
