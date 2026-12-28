@@ -38,6 +38,10 @@ export async function HEAD() {
 }
 
 export async function GET(req: NextRequest) {
+  if (!req.nextUrl.searchParams.has("portfolio")) {
+    return NextResponse.redirect(new URL("/", req.url));
+  }
+
   const asset = findDemoAsset();
   if (!asset) return new NextResponse("Demo asset not found", { status: 404 });
 

@@ -5,11 +5,6 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
-        source: "/demo",
-        has: [{ type: "query", key: "portfolio" }],
-        destination: "/demo-media",
-      },
-      {
         source: "/api/:path*",
         destination: "/.netlify/functions/api/:path*",
       },
