@@ -126,10 +126,6 @@ export default function VictimRegistry() {
                 <span className="text-secondary">Total Records</span>
                 <span className="font-mono font-bold">{victims.length}</span>
               </div>
-              <div className="flex justify-between text-[12px]">
-                <span className="text-secondary">Status</span>
-                <span className="text-green-500 font-mono">LIVE // DB-PROD</span>
-              </div>
             </div>
           </div>
 

@@ -9,7 +9,8 @@ import ThemeToggle from "./ThemeToggle";
 
 // Flat destination list for the quick-nav search.
 const DESTINATIONS = [
-  { href: "/",          label: "Dashboard",         hint: "Command overview" },
+  { href: "/",          label: "Demo",              hint: "Product walkthrough" },
+  { href: "/dashboard", label: "Dashboard",         hint: "Command overview" },
   { href: "/crimes",    label: "Incidents",         hint: "Crime records" },
   { href: "/fir",       label: "FIR Tracking",      hint: "First Information Reports" },
   { href: "/evidence",  label: "Evidence",          hint: "Chain of custody" },
@@ -100,10 +101,6 @@ export default function Header({ onMenuClick }: { onMenuClick: () => void }) {
       </div>
 
       <div className="header-actions">
-        <span className="status-pill h-hidden md:inline-flex">
-          <span className="status-dot" />
-          System Online
-        </span>
         <ThemeToggle />
         <button className="icon-btn h-hidden sm:flex" aria-label="Notifications">
           <Bell size={18} />

@@ -17,6 +17,7 @@ import {
   LineChart,
   FileBarChart,
   Map as MapIcon,
+  PlayCircle,
 } from "lucide-react";
 import Logo from "./Logo";
 
@@ -25,7 +26,8 @@ const NAV_GROUPS = [
   {
     label: "Operations",
     items: [
-      { href: "/",          label: "Dashboard",      icon: LayoutDashboard },
+      { href: "/",          label: "Demo",           icon: PlayCircle      },
+      { href: "/dashboard", label: "Dashboard",      icon: LayoutDashboard },
       { href: "/crimes",    label: "Incidents",      icon: AlertTriangle   },
       { href: "/fir",       label: "FIR Tracking",   icon: FileText        },
       { href: "/evidence",  label: "Evidence",       icon: FlaskConical    },
@@ -101,12 +103,6 @@ export default function Sidebar({
             </div>
           ))}
         </nav>
-
-        {/* Footer status */}
-        <div className="sidebar-footer">
-          <span className="status-dot" />
-          Chennai Metro · Live
-        </div>
       </aside>
     </>
   );

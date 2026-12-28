@@ -5,9 +5,9 @@
 
 ## Demo Video
 
-[![Watch the demo](brag-output/brag.jpg)](brag-output/brag.mp4)
+[![CRPA Demo Video](brag-output/brag-preview.gif)](https://github.com/Garv767/Crime-Record-Analysis/raw/main/brag-output/brag.mp4)
 
-> Click the image above to watch or download the demo video (`brag-output/brag.mp4`).
+> Click the preview above to watch or download the full 1080p demo with audio (`brag-output/brag.mp4`).
 
 <details open>
   <summary><b>Command Dashboard</b></summary>
