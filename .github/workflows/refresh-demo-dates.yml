@@ -9,6 +9,7 @@ on:
 jobs:
   refresh-dates:
     runs-on: ubuntu-latest
+    environment: Local
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
